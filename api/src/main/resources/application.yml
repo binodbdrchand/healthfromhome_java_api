@@ -1,0 +1,54 @@
+server:
+  servlet:
+    session:
+      timeout: 10m
+      cookie:
+        http-only: true
+        secure: true  # Prod default: only HTTPS
+        same-site: lax
+
+spring:
+  application:
+    name: api
+
+  profiles:
+    active: dev
+
+  threads:
+    virtual:
+      enabled: true
+
+  # JPA / Hibernate — good for both dev and prod
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    show-sql: true  # Optional in prod — many teams keep it for monitoring
+    properties:
+      hibernate:
+        format_sql: true
+
+  # Liquibase — excellent for prod migrations
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    enabled: true
+    drop-first: false
+    default-schema: public
+
+  # Redis caching — definitely promote to common!
+  data:
+    redis:
+      host: localhost  # Will be overridden in prod
+      port: 6379
+
+  cache:
+    type: redis
+
+  # Optional: cleaner prod logs
+  main:
+    banner-mode: off
+
+  logging:
+    level:
+      root: INFO  # Reasonable default; dev will override

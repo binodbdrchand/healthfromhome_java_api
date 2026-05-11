@@ -1,0 +1,35 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ''
+    hikari:
+      maximum-pool-size: 5  # Small pool for tests
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop  # Fresh schema per test class/suite
+    show-sql: false          # Keep test logs clean
+    properties:
+      hibernate:
+        format_sql: true
+        # Speed up tests
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+        generate_statistics: false
+
+  liquibase:
+    enabled: false   # Critical: avoid migration overhead in tests
+
+  # Cache: use simple in-memory (no Redis in tests)
+  cache:
+    type: simple                  # Or 'none' if you want no caching in tests
+
+  # If you use Redis in app, prevent connection attempts in tests
+  data:
+    redis:
+      host: localhost
+      port: 0  # Invalid port → disables auto-connection

@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://prod-db-host:5432/healthfromhome
+    username: ${DB_USER}  # Best: use env vars
+    password: ${DB_PASSWORD}
+
+  data:
+    redis:
+      host: prod-redis-host
+      port: 6379
+      password: ${REDIS_PASSWORD}  # If needed
+
+  logging:
+    level:
+      root: INFO
+      # Maybe WARN for some noisy packages
+      org.hibernate.SQL: DEBUG   # If you want query logging in prod
